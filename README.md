@@ -1,64 +1,157 @@
-# Agentic Data Scientist — Streamlit
+# Agentic Data Scientist 🔬
 
-واجهة Streamlit لمشروع Multi-Tool Data Science Agent الخاص ببيانات Student Performance.
+A simple and interactive **Streamlit application** built as part of a student project in Data Science.
 
-## الأدوات
-1. Dataset Analysis
-2. Data Cleaning
-3. Model Evaluation
-4. AutoML
-5. Report Generation
-6. Gemini AI Agent لتوجيه الطلبات إلى الأدوات المناسبة
+This project brings together several data science tools in one place. It helps users explore a dataset, clean data, evaluate machine learning models, and find the best model automatically.
 
-## التشغيل محلياً
+The application uses a **Gemini AI Agent** to understand user requests and guide them to the right data science tools.
+
+The project is based on the **Student Performance dataset** and focuses on predicting whether a student passes or fails.
+
+## ✨ Main Features
+
+The application includes six main tools:
+
+1. **Dataset Analysis** – Explore the dataset and understand its main features through statistics and visualizations.
+2. **Data Cleaning** – Check data quality, handle missing values, and prepare the dataset for analysis.
+3. **Model Evaluation** – Evaluate machine learning models using different performance metrics.
+4. **AutoML** – Compare six machine learning models and automatically select the best one.
+5. **Report Generation** – Generate reports with useful information about the analysis and model results.
+6. **Gemini AI Agent** – Understand user requests and direct them to the most suitable tools.
+
+## 🛠️ Technologies Used
+
+- Python
+- Streamlit
+- Pandas and NumPy
+- Scikit-learn
+- Matplotlib and Seaborn
+- Google Gemini API
+
+## 🚀 Getting Started
+
+Follow these steps to run the project on your computer.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/aymen0770/Agentic-Data-Scientist.git
+cd Agentic-Data-Scientist
+```
+
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
+```
 
+Activate it:
+
+**Windows:**
+```powershell
+.venv\Scripts\activate
+```
+
+**macOS / Linux:**
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install the required packages
+
+```bash
 pip install -r requirements.txt
+```
+
+### 4. Run the application
+
+```bash
 streamlit run app.py
 ```
 
-سيتم تنزيل ملف `student-mat.csv` من أرشيف UCI عند أول تشغيل.
+The application will open in your web browser.
 
-## Gemini API Key
+**Note:** The `student-mat.csv` dataset is downloaded automatically from the UCI archive when the application runs for the first time.
 
-يمكن إدخال المفتاح من صفحة AI Agent. أو وضعه في متغير بيئة `GEMINI_API_KEY`.
+## 🤖 Gemini API Setup
 
-على Windows PowerShell:
+The Gemini AI Agent requires a Google Gemini API key.
+
+You can provide your API key directly from the AI Agent page or set it as an environment variable.
+
+**Windows PowerShell:**
+
 ```powershell
 $env:GEMINI_API_KEY="YOUR_API_KEY"
 streamlit run app.py
 ```
 
-## النموذج المحفوظ
+Replace `YOUR_API_KEY` with your own API key.
 
-لا يحتوي ملف Notebook المرفق على ملف النموذج الثنائي `.pkl` نفسه. لذلك:
-- شغّل AutoML مرة واحدة من صفحة AutoML لإنشاء `artifacts/best_automl_model.pkl`.
-- أو انسخ نموذجك السابق إلى هذا المسار إذا كان متاحاً.
+For security reasons, never upload your real API key to GitHub.
 
-## ملاحظات منهجية
-- الهدف: `Pass = 1` عندما `G3 >= 10` وإلا `0`.
-- تستبعد `G1`, `G2`, `G3` من المدخلات.
-- تقسيم التدريب/الاختبار: 80/20، `random_state=42`، مع `stratify=y`.
-- AutoML يقارن ستة نماذج عبر 5-fold StratifiedKFold ويختار باستخدام Macro F1.
-- Fail Recall محسوب للفئة `0` (Fail).
-- التنظيف يحفظ نسخة منفصلة ولا يستبدل الملف الأصلي.
+## 📊 Machine Learning Approach
 
-## هيكل المشروع
+The project uses the following methodology:
+
+- **Target variable:** `Pass`
+  - `1` = Pass (G3 >= 10)
+  - `0` = Fail (G3 < 10)
+- **Input features:** `G1`, `G2`, and `G3` are excluded to avoid using final or previous grades as input features.
+- **Data splitting:** 80% for training and 20% for testing.
+- **Random state:** 42.
+- **Stratification:** Used to keep the same class proportions in both datasets.
+- **Model selection:** Six machine learning models are compared using 5-fold Stratified Cross-Validation.
+- **Selection metric:** Macro F1-score.
+- **Fail Recall:** Measures how well the model identifies students who fail (class 0).
+
+## 💾 Saved Model
+
+The trained model file (`.pkl`) is not included in the repository.
+
+To create it:
+
+1. Open the AutoML page.
+2. Run the AutoML process.
+3. The best model will be saved automatically at:
 
 ```text
-agentic_data_scientist_streamlit/
+artifacts/best_automl_model.pkl
+```
+
+If you already have a trained model, you can also copy it into this location.
+
+## 📁 Project Structure
+
+```text
+Agentic-Data-Scientist/
+│
 ├── app.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
+│
 ├── .streamlit/
 │   └── secrets.toml.example
-├── data/          # يُنشأ تلقائياً
-└── artifacts/     # النموذج ونتائج AutoML
+│
+├── data/
+│   └── (dataset files created or downloaded automatically)
+│
+└── artifacts/
+    └── (saved models and AutoML results)
 ```
+
+## 📝 Important Notes
+
+- The original dataset is kept unchanged during data cleaning.
+- Cleaned data is saved separately.
+- The model is selected based on Macro F1-score, not accuracy alone.
+- The application is designed for educational purposes and to demonstrate how different data science tools can work together.
+
+## 👨‍🎓 About This Project
+
+This project was developed as a practical university project to explore the use of AI agents in Data Science workflows.
+
+The main idea is to make common data science tasks easier to access by bringing several tools together in one interactive application.
+
+**Thanks for checking out this project!** ⭐
